@@ -754,7 +754,7 @@ function setPhoto(id){
   _photoHas=true; PHOTO_ON=true;
   im.onload = function(){ if(PHOTO_ON) stage.classList.add('photo'); };
   im.onerror = function(){ _photoHas=false; PHOTO_ON=false; stage.classList.remove('photo'); _paintBtn(); };
-  im.src = 'coach/ex/' + id + '.jpg?v=5';
+  im.src = 'coach/ex/' + id + '.jpg?v=6';
   stage.classList.add('photo');
   _paintBtn();
   buildStages(id);
@@ -778,7 +778,7 @@ function buildStages(id){
   box.innerHTML='';
   var list=[[id+'_a'],[id+'_b'],[id]];
   list.forEach(function(pair,i){
-    var src='coach/ex/'+pair[0]+'.jpg?v=1';
+    var src='coach/ex/'+pair[0]+'.jpg?v=2';
     var im=new Image();
     im.onload=function(){
       im.className = (i===2)?'on':'';
