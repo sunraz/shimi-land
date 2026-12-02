@@ -1,6 +1,56 @@
 {
  "items": [
   {
+   "name": "b11_ex3_canonv2",
+   "type": "video",
+   "url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/b11_ex3_canonv2.mp4",
+   "prompt_url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/b11_ex3_canonv2_prompt.md",
+   "folder": "gallery/videos/kungfu-lessons",
+   "date": "2026-12-02",
+   "title": "שיעור 11 תרגיל 3 · קאנון V30 (קונספט ספין — נדחה ע\"י הבעלים)",
+   "note": "LTX-Video distilled 768x768 5s · QC עבר · ממתין לאישור הבעלים"
+  },
+  {
+   "name": "b12_ex1_canonv2",
+   "type": "video",
+   "url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/b12_ex1_canonv2.mp4",
+   "prompt_url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/b12_ex1_canonv2_prompt.md",
+   "folder": "gallery/videos/kungfu-lessons",
+   "date": "2026-12-02",
+   "title": "שיעור 12 תרגיל 1 · קאנון V30",
+   "note": "LTX-Video distilled 768x768 5s · QC עבר · ממתין לאישור הבעלים"
+  },
+  {
+   "name": "b12_ex2_canonv2",
+   "type": "video",
+   "url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/b12_ex2_canonv2.mp4",
+   "prompt_url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/b12_ex2_canonv2_prompt.md",
+   "folder": "gallery/videos/kungfu-lessons",
+   "date": "2026-12-02",
+   "title": "שיעור 12 תרגיל 2 · קאנון V30",
+   "note": "LTX-Video distilled 768x768 5s · QC עבר · ממתין לאישור הבעלים"
+  },
+  {
+   "name": "ch_balance_canonv2",
+   "type": "video",
+   "url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/ch_balance_canonv2.mp4",
+   "prompt_url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/ch_balance_canonv2_prompt.md",
+   "folder": "gallery/videos/kungfu-lessons",
+   "date": "2026-12-02",
+   "title": "ערוץ · איזון · קאנון V30",
+   "note": "LTX-Video distilled 768x768 5s · QC עבר · ממתין לאישור הבעלים"
+  },
+  {
+   "name": "ch_fastkick_canonv2",
+   "type": "video",
+   "url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/ch_fastkick_canonv2.mp4",
+   "prompt_url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/ch_fastkick_canonv2_prompt.md",
+   "folder": "gallery/videos/kungfu-lessons",
+   "date": "2026-12-02",
+   "title": "ערוץ · בעיטה מהירה · קאנון V30",
+   "note": "LTX-Video distilled 768x768 5s · QC עבר · ממתין לאישור הבעלים"
+  },
+  {
    "date": "2026-11-15",
    "type": "app",
    "title": "שימי פיט · נועה — APK חתום 1.0",
