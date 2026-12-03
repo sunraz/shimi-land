@@ -11186,7 +11186,39 @@
    "char": "נועה",
    "folder": "fit-noa-15-11",
    "title": "פרומפט · סאמו סקוואט"
+  },
+  {
+   "url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/l6_ex1_v3_canonv2.mp4",
+   "char": "לאה",
+   "folder": "videos/kungfu-lessons",
+   "date": "2026-12-03",
+   "type": "video",
+   "title": "שיעור 6 · תרגיל 1 · בעיטה צדדית · תנועה אמיתית (canonv2)"
+  },
+  {
+   "url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/l6_ex1_v3_canonv2_prompt.md",
+   "char": "לאה",
+   "folder": "videos/kungfu-lessons",
+   "date": "2026-12-03",
+   "type": "prompt",
+   "title": "פרומפט · שיעור 6 · תרגיל 1 · בעיטה צדדית"
+  },
+  {
+   "url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/l6_ex2_v2_canonv2.mp4",
+   "char": "לאה",
+   "folder": "videos/kungfu-lessons",
+   "date": "2026-12-03",
+   "type": "video",
+   "title": "שיעור 6 · תרגיל 2 · בעיטה עגולה · תנועה אמיתית (canonv2)"
+  },
+  {
+   "url": "https://aidoor.shimi.land/gallery/videos/kungfu-lessons/l6_ex2_v2_canonv2_prompt.md",
+   "char": "לאה",
+   "folder": "videos/kungfu-lessons",
+   "date": "2026-12-03",
+   "type": "prompt",
+   "title": "פרומפט · שיעור 6 · תרגיל 2 · בעיטה עגולה"
   }
  ],
- "count": 1680
+ "count": 1689
 }
