@@ -121,6 +121,11 @@ input:focus,select:focus{border-color:#3a465c;background:#121722}
 .pl-stage.photo #plPhoto{display:block}
 .pl-stage.photo #demoCanvas{opacity:0}
 .pl-stage.photo .frames{display:none}
+#plVid{width:100%;display:none;aspect-ratio:1/0.95;object-fit:contain;background:#080a0e}
+.pl-stage.video #plVid{display:block}
+.pl-stage.video #demoCanvas{display:none}
+.pl-stage.video #plPhoto{display:none}
+.pl-stage.video .cue{background:linear-gradient(0deg,rgba(8,10,14,.92),transparent)}
 .frames{position:absolute;top:8px;inset-inline-start:8px;display:flex;gap:5px}
 .frames canvas{width:44px;height:44px;border-radius:9px;background:#0a0d13;border:1px solid #26303f}
 .cue{position:absolute;bottom:0;left:0;right:0;padding:11px 13px;background:linear-gradient(0deg,rgba(8,10,14,.95),transparent);font-size:13px;line-height:1.45;color:#dbe3ef}
