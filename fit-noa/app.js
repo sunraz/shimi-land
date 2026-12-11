@@ -569,7 +569,7 @@ function loadExercise(){
   $('#plSet').textContent=`${PL.set} / ${e.sets}`;
   $('#plRest').textContent=e.rest+'″';
   $('#plHint').textContent=e.load||'';
-  if(typeof setPhoto==='function') setPhoto(e.id);
+  if(typeof setPhoto==='function') setPhoto(e.ex||e.id);
   $('#repGoal').textContent=e.timeBased?'—':(e.reps||'').split('-').pop();
   $('#ringSub').textContent=e.timeBased?'שניות':'חזרות';
   $('#repPad').classList.toggle('hide',!!e.timeBased);
