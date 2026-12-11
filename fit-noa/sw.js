@@ -1,5 +1,5 @@
-const CACHE = 'shimifit-noa-v5';
-const ASSETS = ['./', './index.html', './style.css', './app.js', './data.js', './poses.js', './fig.js', './morph.js', './manifest.json'];
+const CACHE = 'shimifit-noa-v6';
+const ASSETS = ['./', './index.html', './style.css', './app.js', './vid_ok.js', './data.js', './poses.js', './fig.js', './morph.js', './manifest.json'];
 const NET_FIRST = /\.(js|css|html)$|\/$/;
 
 self.addEventListener('install', e => {
