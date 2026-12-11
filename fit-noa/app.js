@@ -581,6 +581,7 @@ function loadExercise(){
   else{PL.reps=0;updRing(0,1);}
 }
 function startDemo(def){
+  window._curDef=def;
   const can=$('#demoCanvas');
   const rect=can.getBoundingClientRect();
   const w=Math.round(rect.width*2)||600,h=Math.round(w*0.95);
@@ -738,36 +739,85 @@ window.addEventListener('resize',()=>{if(obStep===4)paintGoal();});
 /* ===== שימי פיט · תמונת התרגיל האמיתית (שער QA) ===== */
 var PHOTO_ON = false;
 var _photoHas = false;
+var VID_ON = false;
+var _vidHas = false;
+var _curId = null;
 function _photoOk(id){ return (window.PHOTO_OK||[]).indexOf(id)>=0; }
+function _vidUrl(id){ var m=window.VID_OK||{}; return (m&&m[id])||''; }
 function _paintBtn(){
   var b=document.getElementById('plMode'); if(!b) return;
-  b.style.borderColor = PHOTO_ON ? '#bb8ce8' : '';
-  b.textContent = PHOTO_ON ? '📷' : '🎬';
-  b.style.display = _photoHas ? '' : 'none';
+  if(!_photoHas && !_vidHas){ b.style.display='none'; return; }
+  b.style.display='';
+  if(VID_ON){ b.textContent='\uD83C\uDFAC'; b.style.borderColor='#bb8ce8'; }
+  else if(PHOTO_ON){ b.textContent='\uD83D\uDCF7'; b.style.borderColor='#bb8ce8'; }
+  else { b.textContent='\u270F\uFE0F'; b.style.borderColor=''; }
+}
+function _applyMode(){
+  var stage=document.querySelector('.pl-stage');
+  var vd=document.getElementById('plVid');
+  var on = !!(VID_ON && _vidHas);
+  if(stage){
+    stage.classList.toggle('video', on);
+    stage.classList.toggle('photo', !!(!on && PHOTO_ON && _photoHas));
+  }
+  if(vd){
+    if(on){
+      var p=vd.play(); if(p&&p.catch)p.catch(function(){});
+      if(anim){cancelAnimationFrame(anim);anim=null;}
+    } else {
+      try{vd.pause();}catch(e){}
+      if(window._curDef && !(stage && stage.classList.contains('photo'))) startDemo(window._curDef);
+    }
+  }
+  _paintBtn();
+}
+function _vidFail(){
+  _vidHas=false; VID_ON=false;
+  if(_photoOk(_curId)) PHOTO_ON=true;
+  _applyMode();
 }
 function setPhoto(id){
+  _curId=id;
   var im = document.getElementById('plPhoto');
+  var vd = document.getElementById('plVid');
   var stage = document.querySelector('.pl-stage');
   if(!im || !stage) return;
-  stage.classList.remove('photo');
-  if(!_photoOk(id)){ _photoHas=false; PHOTO_ON=false; im.removeAttribute('src'); _paintBtn(); return; }
-  _photoHas=true; PHOTO_ON=true;
-  im.onload = function(){ if(PHOTO_ON) stage.classList.add('photo'); };
-  im.onerror = function(){ _photoHas=false; PHOTO_ON=false; stage.classList.remove('photo'); _paintBtn(); };
-  im.src = 'coach/ex/' + id + '.jpg?v=6';
-  stage.classList.add('photo');
-  _paintBtn();
+  var vurl=_vidUrl(id);
+  _vidHas=!!vurl;
+  VID_ON=_vidHas;
+  if(vd){
+    if(vurl){
+      if(vd.getAttribute('data-id')!==id){
+        vd.setAttribute('data-id',id);
+        vd.onerror=_vidFail;
+        vd.onloadeddata=function(){ var p=vd.play(); if(p&&p.catch)p.catch(function(){}); };
+        vd.src=vurl;
+      } else {
+        var p2=vd.play(); if(p2&&p2.catch)p2.catch(function(){});
+      }
+    } else {
+      vd.removeAttribute('src'); vd.removeAttribute('data-id');
+      try{vd.load();}catch(e){}
+    }
+  }
+  if(!_photoOk(id)){ _photoHas=false; PHOTO_ON=false; im.removeAttribute('src'); _applyMode(); return; }
+  _photoHas=true;
+  if(!_vidHas) PHOTO_ON=true;
+  im.onload = function(){ _applyMode(); };
+  im.onerror = function(){ _photoHas=false; if(!VID_ON) PHOTO_ON=false; _applyMode(); };
+  im.src = 'coach/ex/' + id + '.jpg?v=7';
+  _applyMode();
   buildStages(id);
 }
 (function(){
   var b = document.getElementById('plMode');
   if(!b) return;
   b.onclick = function(){
-    if(!_photoHas) return;
-    var stage = document.querySelector('.pl-stage');
-    PHOTO_ON = !PHOTO_ON;
-    if(stage) stage.classList.toggle('photo', PHOTO_ON);
-    _paintBtn();
+    if(VID_ON){ VID_ON=false; PHOTO_ON=!!_photoHas; }
+    else if(PHOTO_ON){ PHOTO_ON=false; }
+    else if(_vidHas){ VID_ON=true; }
+    else if(_photoHas){ PHOTO_ON=true; }
+    _applyMode();
   };
 })();
 
@@ -790,7 +840,8 @@ function buildStages(id){
       im.onclick=function(){
         var st=document.querySelector('.pl-stage'); if(!st) return;
         var main=document.getElementById('plPhoto'); if(!main) return;
-        main.src=src; PHOTO_ON=true; st.classList.add('photo'); _paintBtn();
+        VID_ON=false; PHOTO_ON=true;
+        main.src=src; _applyMode();
         Array.prototype.forEach.call(box.querySelectorAll('img'),function(o){o.classList.remove('on');});
         im.classList.add('on');
       };
